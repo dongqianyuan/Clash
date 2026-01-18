@@ -1,0 +1,294 @@
+port: 7890 # HTTP 代理端口
+socks-port: 7891 # Socks 端口
+redir-port: 7892 # Redir 端口
+mixed-port: 7893 # 混合端口
+allow-lan: true # 允许局域网连接
+bind-address: "*" # 地址绑定
+mode: rule # 规则模式
+log-level: info # 日志级别
+ipv6: false # IPV6开关
+external-controller: 127.0.0.1:9090
+dns:
+  enable: true # 不使用系统 DNS
+  ipv6: false # 关闭 IPV6
+  listen: 0.0.0.0:53 # dns 监听
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - localhost.ptlogin2.qq.com
+    - +.srv.nintendo.net
+    - +.stun.playstation.net
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+    - +.xboxlive.com
+    - msftconnecttest.com
+    - xbox.*.microsoft.com
+    - "*.battlenet.com.cn"
+    - "*.battlenet.com"
+    - "*.blzstatic.cn"
+    - "*.battle.net"
+  nameserver: # 默认 DNS 服务
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback: # 国外 DNS 服务器
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+    - https://dns.alidns.com/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+#========= 建立锚点 =========#
+
+# 策略组引用
+pr: &a3 {type: select, proxies: [♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, DIRECT]}
+p: &a1 {type: http, interval: 86400, health-check: {enable: true, url: 'http://www.gstatic.com/generate_204', interval: 1800}}
+auto: &a4 {type: url-test, lazy: true, url: 'http://www.gstatic.com/generate_204', interval: 900, use: [Sub]}
+use: &a2 {type: select, use: [Sub]}
+c: &a6 {type: http, behavior: classical, interval: 86400}
+d: &a5 {type: http, behavior: domain, interval: 86400}
+i: &a7 {type: http, behavior: ipcidr, interval: 86400}
+proxy-providers:
+  Sub:
+    !!merge <<: *a1
+    url: https://t.me/ddgksf2021.yaml
+    # URL后面填写格式1: 直接填写你的机场Clash订阅[推荐此种方式，避免订阅泄露
+    # URL后面填写格式2[集合订阅]：https://api.nexconvert.com/sub?target=clash&url=请手动填入你的订阅(多机场订阅用|分割即可)&emoji=true&list=true&new_name=true&udp=false
+    path: ./proxy_providers/sub.yaml
+proxies:
+  - alterId: 0
+    cipher: ""
+    flow: ""
+    name: ORACLE_新加坡_VLESS_WS_TLS-u541wgp4
+    network: ws
+    port: 58794
+    server: ai.dazaiqianyuan.pp.ua
+    tls: true
+    type: vless
+    uuid: 092c35d1-9f75-4ada-b6ad-4285b5d171a8
+    ws-opts:
+      headers: {}
+      path: /ORACLE
+  - alterId: 0
+    cipher: auto
+    flow: ""
+    name: ORACLE_新加坡_VMESS_WS_TLS-mc9qqv59
+    network: ws
+    port: 58206
+    server: ai.dazaiqianyuan.pp.ua
+    tls: true
+    type: vmess
+    uuid: d04a93a8-e8f0-4065-8a51-002c4f28ae56
+    ws-opts:
+      headers: {}
+      path: /ORACLE
+  - alterId: 0
+    cipher: ""
+    flow: ""
+    name: Google_俄勒冈_VLESS_WS_TLS-ol4bu4er
+    network: ws
+    port: 31372
+    server: ai.110101.pp.ua
+    tls: true
+    type: vless
+    uuid: 69914cde-3258-4329-9b13-daba4e4e6cd6
+    ws-opts:
+      headers: {}
+      path: /Google
+  - alterId: 0
+    cipher: auto
+    flow: ""
+    name: Google_俄勒冈_VMESS_WS_TLS-8xrz7s6x
+    network: ws
+    port: 39111
+    server: ai.110101.pp.ua
+    tls: true
+    type: vmess
+    uuid: cfbbe03d-cc4e-4390-b019-cd6ed624f413
+    ws-opts:
+      headers: {}
+      path: /Google
+  - alterId: 0
+    cipher: ""
+    flow: ""
+    name: VMISS_香港_VLSS_WS_TLS-1hrtg2hk
+    network: ws
+    port: 39074
+    server: vm.110101.pp.ua
+    skip-cert-verify: null
+    tls: true
+    type: vless
+    uuid: 85f153fd-9009-4d47-8a1a-3e8a7fbb469d
+    ws-opts:
+      headers: {}
+      path: /VMISS
+  - alterId: 0
+    cipher: aes-128-gcm
+    flow: ""
+    name: VMISS_香港_VMESS_WS_TLS-wex87qd6
+    network: ws
+    port: 52490
+    server: vm.110101.pp.ua
+    skip-cert-verify: true
+    tls: true
+    type: vmess
+    uuid: fa6e6855-f154-4914-8985-cc4802301323
+    ws-opts:
+      headers: {}
+      path: /VMISS
+  - alterId: 0
+    cipher: auto
+    flow: ""
+    name: DMIT_美国洛杉矶_VMESS_WS_TLS-cv3lawmj
+    network: ws
+    port: 15280
+    server: dmit.dzqy.pp.ua
+    skip-cert-verify: null
+    tls: true
+    type: vmess
+    uuid: 2a5557db-d1b3-4e86-a117-d4034f0472b9
+    ws-opts:
+      headers: {}
+      path: /DMIT
+  - alterId: 0
+    cipher: ""
+    flow: ""
+    name: DMIT_美国洛杉矶_VLSS_WS_TLS-5i87z2mu
+    network: ws
+    port: 47963
+    server: dmit.dzqy.pp.ua
+    skip-cert-verify: null
+    tls: true
+    type: vless
+    uuid: bb42fa14-85a8-42cd-b03b-9f9ee246aab3
+    ws-opts:
+      headers: {}
+      path: /DMIT
+  - alterId: 0
+    name: DMIT_美国洛杉矶_VLESS_TCP_REALITY
+    type: vless
+    server: dm.dzqy.pp.ua
+    port: 443
+    uuid: 89bcdde1-2ffa-4bc8-a8f7-f530319a7f3c
+    network: tcp
+    tls: true
+    flow: xtls-rprx-vision
+    cipher: none # 关键：必须是 none
+    client-fingerprint: chrome
+    servername: itunes.apple.com # REALITY 伪装域名
+    reality-opts:
+      public-key: AlB951U9xtbnGCa8-psw_xEpuM-ChmPk_XvHKvT4uQ8
+      short-id: 1b
+    sni: itunes.apple.com
+  - alterId: 0
+    name: VMISS_香港_VLESS_TCP_REALITY
+    type: vless
+    server: vm.110101.pp.ua
+    port: 443
+    uuid: 6631bc42-e88f-41a8-9148-188ca6a37e0f
+    network: tcp
+    tls: true
+    flow: xtls-rprx-vision
+    cipher: none # 关键：必须是 none
+    client-fingerprint: chrome
+    servername: itunes.apple.com # REALITY 伪装域名
+    reality-opts:
+      public-key: CtoCtdGj86a2qvtS6DXG9curUUzaw1wsfBvrsIy-8Bs
+      short-id: d5e365
+    sni: itunes.apple.com
+  - alterId: 0
+    name: ORACLE_新加坡_VLESS_TCP_Reality
+    type: vless
+    server: ai.dazaiqianyuan.pp.ua
+    port: 57005
+    uuid: c850b6a3-db6d-4dff-b472-61f4f21f5705
+    network: tcp
+    tls: true
+    flow: xtls-rprx-vision
+    cipher: none # 关键：必须是 none
+    client-fingerprint: chrome
+    servername: itunes.apple.com # REALITY 伪装域名
+    reality-opts:
+      public-key: TRsg3DBJprK4Q1tVRHOes57nvLZD7xWK3N2quvKvcRo
+      short-id: 49ae31aaaef5
+    sni: itunes.apple.com
+  - alterId: 0
+    name: Google_俄勒冈_VLESS_TCP_Reality
+    type: vless
+    server: ai.110101.pp.ua
+    port: 443
+    uuid: 15c9b74a-b40b-409a-9979-15a24bdfc339
+    network: tcp
+    tls: true
+    flow: xtls-rprx-vision
+    cipher: none # 关键：必须是 none
+    client-fingerprint: chrome
+    servername: itunes.apple.com # REALITY 伪装域名
+    reality-opts:
+      public-key: kxoVHj1iI2rNkJrs_mSxry3crg7DNBcYdQFZdYx6NkY
+      short-id: 6ba7384d
+    sni: itunes.apple.com
+proxy-groups:
+  #分流分组
+  - {name: 🚀 手动切换, !!merge <<: *a2, include-all: true, type: select, use: [Sub]}
+  - {name: 🌏 全球加速, !!merge <<: *a3, include-all: null, proxies: [♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, DIRECT], type: select}
+  - {name: 🍎 苹果服务, !!merge <<: *a3, proxies: [♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇸🇬 狮城节点, DIRECT], type: select}
+  - {name: 📺 哔哩哔哩, type: select, proxies: [DIRECT, 🇭🇰 香港节点, 🇨🇳 台湾节点]}
+  - {name: 🤖 OpenAi, type: select, proxies: [🇺🇲 美国节点]}
+  - {name: 🎬 国际媒体, !!merge <<: *a3}
+  - {name: 🌌 谷歌服务, !!merge <<: *a3}
+  - {name: 📟 电报消息, !!merge <<: *a3}
+  - {name: 🐦 推特服务, !!merge <<: *a3}
+  - {name: 🎮 游戏平台, !!merge <<: *a3}
+  - {name: 🆎 AdBlock, type: select, proxies: [REJECT]}
+  - {name: 🐟 兜底分流, !!merge <<: *a3}
+  #节点分组
+  - {name: ♻️ 自动选择, !!merge <<: *a4, include-all: true, interval: 900, lazy: true, type: url-test, use: [Sub]}
+  - {name: 🇭🇰 香港节点, !!merge <<: *a4, filter: "港|HK|(?i)Hong", include-all: true, interval: 900, lazy: true, type: url-test, use: [Sub]} # a4更改为a2，即为手动选择
+  - {name: 🇯🇵 日本节点, !!merge <<: *a4, filter: "日|东京|JP|(?i)Japan", include-all: true, interval: 900, lazy: true, type: url-test, use: [Sub]} # a4更改为a2，即为手动选择     
+  - {name: 🇨🇳 台湾节点, !!merge <<: *a4, filter: "台|湾|TW|(?i)Taiwan", include-all: true, interval: 900, lazy: true, type: url-test, use: [Sub]} # a4更改为a2，即为手动选择
+  - {name: 🇺🇲 美国节点, !!merge <<: *a4, filter: "美|US|(?i)States|American", include-all: true, interval: 900, lazy: true, type: url-test, use: [Sub]} # a4更改为a2，即为手动选择
+  - {name: 🇸🇬 狮城节点, !!merge <<: *a4, filter: "新|坡|SG|(?i)Singapore", include-all: true, interval: 900, lazy: true, type: url-test, use: [Sub]} # a4更改为a2，即为手动选择
+  - {name: 俄勒冈节点, !!merge <<: *a4, filter: "俄勒冈", include-all: true, interval: 900, lazy: true, type: url-test, use: [Sub]} # a4更改为a2，即为手动选择
+# 分流规则 
+rule-providers:
+  Ad: {!!merge <<: *a5, url: 'https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules_domainset.txt', path: ./ruleset/anti-ad-clash.yaml}
+  OpenAi: {!!merge <<: *a6, url: 'https://gist.githubusercontent.com/ddgksf2013/cb4121e8b5c5d865cc949cb8120320c4/raw/Ai.yaml', path: ./ruleset/OpenAi.yaml}
+  BiliBili: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BiliBili/BiliBili.yaml', path: ./ruleset/BiliBili.yaml}
+  Bahamut: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Bahamut/Bahamut.yaml', path: ./ruleset/Bahamut.yaml}
+  GlobalMedia: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GlobalMedia/GlobalMedia_Classical.yaml', path: ./ruleset/GlobalMedia.yaml}
+  Apple: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Apple/Apple_Classical.yaml', path: ./ruleset/Apple.yaml}
+  Github: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml', path: ./ruleset/Github.yaml}
+  Microsoft: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Microsoft/Microsoft.yaml', path: ./ruleset/Microsoft.yaml}
+  Google: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml', path: ./ruleset/Google.yaml}
+  Telegram: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml', path: ./ruleset/Telegram.yaml}
+  Twitter: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml', path: ./ruleset/Twitter.yaml}
+  Game: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Game/Game.yaml', path: ./ruleset/Game.yaml}
+  ProxyLite: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/ProxyLite/ProxyLite.yaml', path: ./ruleset/ProxyLite.yaml}
+  Direct: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Direct/Direct.yaml', path: ./ruleset/Direct.yaml}
+  Lan: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Lan/Lan.yaml', path: ./ruleset/Lan.yaml}
+  Download: {!!merge <<: *a6, url: 'https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Download/Download.yaml', path: ./ruleset/Download.yaml}
+  ChinaIP: {!!merge <<: *a7, url: 'https://cdn.jsdelivr.net/gh/soffchen/GeoIP2-CN@release/clash-rule-provider.yml', path: ./ruleset/ChinaIP.yaml}
+# 分流Policy 
+rules:
+  - RULE-SET,Ad,🆎 AdBlock
+  - RULE-SET,OpenAi,🤖 OpenAi
+  - RULE-SET,BiliBili,📺 哔哩哔哩
+  - RULE-SET,Bahamut,📺 哔哩哔哩
+  - RULE-SET,GlobalMedia,🎬 国际媒体
+  - RULE-SET,Apple,🍎 苹果服务
+  - RULE-SET,Github,🌏 全球加速
+  - RULE-SET,Microsoft, 🌏 全球加速
+  - RULE-SET,Google,🌌 谷歌服务
+  - RULE-SET,Telegram,📟 电报消息
+  - RULE-SET,Twitter,🌏 全球加速
+  - RULE-SET,Game,🎮 游戏平台
+  - RULE-SET,ProxyLite,🌏 全球加速
+  - RULE-SET,Direct,DIRECT
+  - RULE-SET,Lan,DIRECT
+  - RULE-SET,Download,DIRECT
+  - RULE-SET,ChinaIP,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,🐟 兜底分流
